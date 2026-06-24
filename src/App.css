@@ -1,0 +1,269 @@
+.app-shell {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 28px 24px 56px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.app-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  margin: 0 0 4px;
+  line-height: 1.05;
+}
+
+.app-header p {
+  max-width: 680px;
+  line-height: 1.4;
+}
+
+.sidebar-picker {
+  display: grid;
+  gap: 6px;
+  min-width: 190px;
+  color: var(--text-h);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sidebar-picker select,
+.label-input,
+button {
+  font: inherit;
+}
+
+.sidebar-picker select,
+.label-input {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+  padding: 8px 10px;
+}
+
+button {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--social-bg);
+  color: var(--text-h);
+  cursor: pointer;
+  padding: 5px 9px;
+}
+
+button:hover {
+  border-color: #94a3b8;
+}
+
+button:focus-visible,
+.sidebar-picker select:focus-visible,
+.label-input:focus-visible {
+  outline: 2px solid #64748b;
+  outline-offset: 2px;
+}
+
+.tree-shell {
+  display: grid;
+  gap: 12px;
+}
+
+.tree-toolbar {
+  display: flex;
+  gap: 8px;
+}
+
+.sidebar-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 280px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--social-bg);
+  overflow: auto;
+}
+
+.sidebar-tree[data-focus-visible] {
+  outline: 2px solid #64748b;
+  outline-offset: 2px;
+}
+
+.react-aria-DropIndicator[data-drop-target] {
+  height: 2px;
+  border-radius: 999px;
+  background: #64748b;
+  margin-block: 2px;
+  margin-left: calc((var(--tree-item-level) - 1) * 20px + 44px);
+}
+
+.sidebar-tree-item {
+  border-radius: 9px;
+  outline: none;
+  color: var(--text-h);
+}
+
+.group-item > .react-aria-TreeItemContent .tree-row,
+.group-item .label-button {
+  font-weight: 700;
+}
+
+.sidebar-tree-item[data-dragging] {
+  opacity: 0.55;
+}
+
+.sidebar-tree-item[data-drop-target] > .react-aria-TreeItemContent,
+.sidebar-tree-item[data-selected] > .react-aria-TreeItemContent {
+  background: rgba(100, 116, 139, 0.12);
+}
+
+.sidebar-tree-item[data-focus-visible] > .react-aria-TreeItemContent {
+  outline: 2px solid #64748b;
+  outline-offset: -2px;
+}
+
+.react-aria-TreeItemContent {
+  border-radius: 9px;
+}
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 3px 8px 3px calc((var(--tree-item-level) - 1) * 20px + 6px);
+  border-radius: 9px;
+}
+
+.sidebar-tree-item:nth-of-type(even) > .react-aria-TreeItemContent .tree-row {
+  background: rgba(100, 116, 139, 0.055);
+}
+
+.tree-row:hover,
+.sidebar-tree-item:nth-of-type(even) > .react-aria-TreeItemContent .tree-row:hover {
+  background: rgba(100, 116, 139, 0.1);
+}
+
+.drag-handle,
+.chevron {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  overflow: visible;
+  color: var(--text);
+  line-height: 1;
+  background: transparent;
+  border-color: transparent;
+}
+
+.drag-handle {
+  cursor: move;
+  font-size: 17px;
+}
+
+.chevron {
+  visibility: hidden;
+  font-size: 18px;
+  transform-origin: center;
+  transition: transform 160ms ease;
+}
+
+.sidebar-tree-item[data-has-child-items] .chevron {
+  visibility: visible;
+}
+
+.sidebar-tree-item[data-expanded] .chevron {
+  transform: rotate(90deg);
+}
+
+.label-button {
+  min-width: 0;
+  max-width: 360px;
+  padding: 2px 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--text-h);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.label-input {
+  width: 260px;
+  padding-block: 4px;
+}
+
+.type-badge {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  padding: 1px 7px;
+  background: var(--code-bg);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.type-badge.group,
+.type-badge.category {
+  background: rgba(100, 116, 139, 0.14);
+  color: var(--text-h);
+}
+
+.type-badge.html {
+  background: rgba(100, 116, 139, 0.1);
+  color: var(--text);
+}
+
+.href-text {
+  min-width: 0;
+  max-width: 260px;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-actions {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.tree-row:hover .row-actions,
+.tree-row:focus-within .row-actions {
+  opacity: 1;
+}
+
+.row-actions button {
+  padding: 3px 7px;
+  font-size: 13px;
+}
+
+@media (max-width: 780px) {
+  .app-shell {
+    padding-inline: 16px;
+  }
+
+  .app-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .row-actions {
+    opacity: 1;
+  }
+}
